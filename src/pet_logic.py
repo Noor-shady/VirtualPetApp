@@ -26,3 +26,11 @@ class VirtualPet:
         self.hunger = min(100, self.hunger + 5) 
 
     def time_step(self):
+        if not self.is_alive: return
+
+        # Natural stat decay
+        # Gets hungry slowly
+        self.hunger += 0.5
+        # Gets bored slowly
+        self.happiness -= 0.5
+        self.age += 0.01
