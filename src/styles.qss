@@ -67,3 +67,6 @@ QProgressBar {
 
 QProgressBar::chunk {
     background-color: #ff7675;
+    /* Rounded fill */
+    border-radius: 6px;
+}
