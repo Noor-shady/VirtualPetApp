@@ -15,3 +15,6 @@ class VirtualPet:
         self.load_data()
 
     def feed(self):
+        if not self.is_alive: return
+        self.hunger = max(0, self.hunger - 15)
+        self.health = min(100, self.health + 5)
