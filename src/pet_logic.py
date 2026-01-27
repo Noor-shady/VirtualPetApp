@@ -8,3 +8,4 @@ class VirtualPet:
         self.hunger = 50
         self.happiness = 50
         self.health = 100
+        self.age = 0
