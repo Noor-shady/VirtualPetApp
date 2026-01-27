@@ -18,3 +18,6 @@ class VirtualPet:
         if not self.is_alive: return
         self.hunger = max(0, self.hunger - 15)
         self.health = min(100, self.health + 5)
+        self.happiness = min(100, self.happiness + 2)
+
+    def play(self):
