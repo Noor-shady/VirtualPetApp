@@ -16,3 +16,11 @@ class PetWindow(QMainWindow):
         self.pet = VirtualPet() 
         # Track if the pet is asleep
         self.is_sleeping = False
+        
+        self.setWindowTitle("My Virtual Bunny")
+        self.setFixedSize(320, 500)
+        # Dark background base
+        self.setStyleSheet("background-color: #2b2b2b;")
+
+        # Load Styles
+        self.load_styles()
