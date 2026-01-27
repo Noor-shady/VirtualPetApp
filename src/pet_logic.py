@@ -7,3 +7,4 @@ class VirtualPet:
         # 0 = Full, 100 = Starving
         self.hunger = 50
         self.happiness = 50
+        self.health = 100
