@@ -171,4 +171,44 @@ class PetWindow(QMainWindow):
         # Now update Bars
         self.update_bars()
 
-        current_image = "assets/idle.png"
+        
+        current_image = "assets/idle.png" 
+
+        if self.is_sleeping:
+            current_image = "assets/sleeping.png"
+        elif self.pet.happiness < 30:
+            current_image = "assets/sad.png"
+        elif self.pet.hunger > 70:
+            current_image = "assets/hungry.png"
+        
+        self.update_image(current_image)
+
+    def update_bars(self):
+        self.hunger_bar.setValue(int(self.pet.hunger))
+        self.happy_bar.setValue(int(self.pet.happiness))
+
+        # Warning Text
+        if self.pet.hunger > 80:
+            self.status_label.setText("⚠ HUNGRY!")
+            self.status_label.setStyleSheet("color: #ff6b6b; font-weight: bold; font-size: 16px;")
+        elif self.pet.happiness < 20:
+            self.status_label.setText("⚠ SAD...")
+            self.status_label.setStyleSheet("color: #74b9ff; font-weight: bold; font-size: 16px;")
+        else:
+            self.status_label.setText(f"Age: {int(self.pet.age)} Days")
+            self.status_label.setStyleSheet("color: white; font-size: 14px;")
+
+    def update_image(self, path):
+        if os.path.exists(path):
+            pixmap = QPixmap(path)
+            self.image_label.setPixmap(pixmap.scaled(200, 200, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+
+    def closeEvent(self, event):
+        self.pet.save_data()
+        event.accept()
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = PetWindow()
+    window.show()
+    sys.exit(app.exec_())
