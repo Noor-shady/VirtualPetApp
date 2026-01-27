@@ -10,3 +10,6 @@ QWidget {
 /* --- TEXT LABELS --- */
 QLabel {
     color: #dfe6e9;
+    font-size: 14px;
+    font-weight: 500;
+}
