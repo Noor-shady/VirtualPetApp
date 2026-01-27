@@ -170,4 +170,5 @@ class PetWindow(QMainWindow):
 
         # Now update Bars
         self.update_bars()
-        
+
+        current_image = "assets/idle.png"
