@@ -21,3 +21,8 @@ class VirtualPet:
         self.happiness = min(100, self.happiness + 2)
 
     def play(self):
+        if not self.is_alive: return
+        self.happiness = min(100, self.happiness + 15)
+        self.hunger = min(100, self.hunger + 5) 
+
+    def time_step(self):
