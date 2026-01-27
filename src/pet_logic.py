@@ -37,3 +37,44 @@ class VirtualPet:
 
         if self.hunger >= 90 or self.happiness <= 10:
             self.health -= 1
+
+        if self.health <= 0:
+            self.is_alive = False
+            self.health = 0
+
+        # Clamp values to stay between 0 and 100
+        self.hunger = min(100, max(0, self.hunger))
+        self.happiness = min(100, max(0, self.happiness))
+
+    def save_data(self):
+        """Saves current stats to a JSON file."""
+        data = {
+            "name": self.name,
+            "hunger": self.hunger,
+            "happiness": self.happiness,
+            "health": self.health,
+            "age": self.age,
+            "is_alive": self.is_alive
+        }
+        try:
+            with open("pet_save.json", "w") as f:
+                json.dump(data, f)
+                print("Game Saved!")
+        except Exception as e:
+            print(f"Error saving game: {e}")
+
+    def load_data(self):
+        """Loads stats from the JSON file if it exists."""
+        if os.path.exists("pet_save.json"):
+            try:
+                with open("pet_save.json", "r") as f:
+                    data = json.load(f)
+                    self.name = data.get("name", "Bunny")
+                    self.hunger = data.get("hunger", 50)
+                    self.happiness = data.get("happiness", 50)
+                    self.health = data.get("health", 100)
+                    self.age = data.get("age", 0)
+                    self.is_alive = data.get("is_alive", True)
+                    print("Save file loaded successfully!")
+            except Exception as e:
+                print(f"Save file corrupted or unreadable: {e}")
