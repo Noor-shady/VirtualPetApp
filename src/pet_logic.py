@@ -9,3 +9,9 @@ class VirtualPet:
         self.happiness = 50
         self.health = 100
         self.age = 0
+        self.is_alive = True
+        
+        # Try to load existing data immediately
+        self.load_data()
+
+    def feed(self):
