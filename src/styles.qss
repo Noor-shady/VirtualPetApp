@@ -37,3 +37,5 @@ QPushButton {
 
 QPushButton:hover {
     background-color: #a29bfe;
+    border-color: #a29bfe;
+    margin-top: -2px;
