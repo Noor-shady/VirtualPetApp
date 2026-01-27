@@ -34,3 +34,4 @@ class VirtualPet:
         # Gets bored slowly
         self.happiness -= 0.5
         self.age += 0.01
+        
