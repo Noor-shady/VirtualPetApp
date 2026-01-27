@@ -80,3 +80,54 @@ class PetWindow(QMainWindow):
         
         self.btn_sleep = QPushButton("💤 Sleep")
         self.btn_sleep.setCheckable(True)
+        self.btn_sleep.clicked.connect(self.action_sleep)
+
+        # Style the buttons
+        for btn in [self.btn_feed, self.btn_play, self.btn_sleep]:
+            btn.setCursor(Qt.PointingHandCursor)
+            btn.setStyleSheet("""
+                QPushButton {
+                    background-color: #6c5ce7; 
+                    color: white; 
+                    padding: 10px; 
+                    border-radius: 5px;
+                    font-weight: bold;
+                }
+                QPushButton:hover { background-color: #a29bfe; }
+                QPushButton:checked { background-color: #00b894; } 
+            """)
+            btn_layout.addWidget(btn)
+        
+        self.layout.addLayout(btn_layout)
+
+    def create_label(self, text):
+        lbl = QLabel(text)
+        lbl.setStyleSheet("color: white;")
+        return lbl
+
+    def create_progress_bar(self):
+        bar = QProgressBar()
+        bar.setRange(0, 100)
+        bar.setTextVisible(False)
+        bar.setFixedHeight(10)
+        bar.setStyleSheet("""
+            QProgressBar { border: 2px solid grey; border-radius: 5px; }
+            QProgressBar::chunk { background-color: #ff7675; }
+        """)
+        return bar
+
+    # --- ACTIONS ---
+
+    def action_feed(self):
+        # Can't eat while sleeping
+        if self.is_sleeping: return
+        self.pet.feed()
+        self.force_update_ui("assets/eating.png")
+
+    def action_play(self):
+        # Can't play while sleeping
+        if self.is_sleeping: return
+        self.pet.play()
+        self.force_update_ui("assets/happy.png")
+
+    def action_sleep(self):
