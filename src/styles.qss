@@ -39,3 +39,12 @@ QPushButton:hover {
     background-color: #a29bfe;
     border-color: #a29bfe;
     margin-top: -2px;
+    }
+
+QPushButton:pressed {
+    /* Darker when clicked */
+    background-color: #4834d4;
+    /* Pushes down */
+    margin-top: 2px;
+    border: none;
+}
