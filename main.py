@@ -155,3 +155,18 @@ class PetWindow(QMainWindow):
     # --- GAME LOOP ---
 
     def game_loop(self):
+        if not self.pet.is_alive:
+            self.timer.stop()
+            self.update_image("assets/sad.png")
+            QMessageBox.critical(self, "Game Over", "Your bunny ran away!")
+            return
+
+        # Now update Math (Only if awake)
+        if not self.is_sleeping:
+            self.pet.time_step()
+        else:
+            # Maybe recover health/happiness while sleeping?
+            self.pet.health = min(100, self.pet.health + 0.5)
+
+        # Now update Bars
+        self.update_bars()
