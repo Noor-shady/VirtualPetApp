@@ -170,3 +170,4 @@ class PetWindow(QMainWindow):
 
         # Now update Bars
         self.update_bars()
+        
