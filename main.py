@@ -131,3 +131,27 @@ class PetWindow(QMainWindow):
         self.force_update_ui("assets/happy.png")
 
     def action_sleep(self):
+        self.is_sleeping = not self.is_sleeping
+        if self.is_sleeping:
+            self.btn_sleep.setText("☀️ Wake Up")
+            self.update_image("assets/sleeping.png")
+        else:
+            self.btn_sleep.setText("💤 Sleep")
+            self.update_image("assets/idle.png")
+
+    def force_update_ui(self, image_path):
+        """Temporarily shows an action image (like eating)"""
+        self.update_image(image_path)
+        self.update_bars()
+        # Disable auto-update for 1 second so we can see the animation
+        self.timer.stop()
+        QTimer.singleShot(1000, self.resume_game_loop)
+
+    def resume_game_loop(self):
+        self.timer.start(500)
+        # Run immediately to refresh image
+        self.game_loop()
+
+    # --- GAME LOOP ---
+
+    def game_loop(self):
